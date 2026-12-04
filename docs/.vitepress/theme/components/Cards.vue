@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pressFeedback } from '../motion/feedback'
+
 const cards = [
   {
     title: 'AI 伙伴与人设',
@@ -43,11 +45,23 @@ const cards = [
     icon: 'circle',
   },
 ]
+
+function onPress(event: PointerEvent): void {
+  pressFeedback(event.currentTarget as HTMLElement | null, 0.985)
+}
 </script>
 
 <template>
   <div class="yw-cards">
-    <a v-for="card in cards" :key="card.title" class="yw-card" :href="card.link">
+    <a
+      v-for="(card, index) in cards"
+      :key="card.title"
+      class="yw-card"
+      :href="card.link"
+      v-tilt="{ maxTilt: 4 }"
+      v-reveal="{ index, step: 60, distance: 12 }"
+      @pointerdown="onPress"
+    >
       <span class="yw-card__icon" aria-hidden="true">
         <svg v-if="card.icon === 'companion'" viewBox="0 0 24 24">
           <circle cx="9" cy="8" r="3.2" />

@@ -9,6 +9,9 @@
 | `f14a76b` | 图片进草稿先压缩；文字与图片合并成一条；视频 / 文件不再落 `blob:` |
 | `4864871` | 图片不再静默消失；消息里的链接可识别 |
 | `8f6a0b2` | 模型看不到图时明确告诉用户，不再静默降级 |
+| `fbab23e` | 同步消息改用稳定 `clientMsgId` + `seq` 定序；删除改墓碑，不再被快照补回 |
+| `d237f9c` | 语音输入前端闭环：16k PCM、450ms 预卷、arming/recording 两段状态、光标插入、模型卡 |
+| `8ffea0b` | 中继扫描网段按网卡优先级选，不再按枚举顺序截两个 |
 | `561302b` | ASR 增加 raw-bytes 转写通道（`asr_transcribe_pcm`），`asr_status` 返回 `modelSizeBytes` |
 | `bc57816` | 本地语音转文字 Rust 侧落地：sherpa-onnx + Paraformer-zh-small |
 
@@ -46,6 +49,6 @@
 
 ## 关于本站
 
-- 站点内容按 `Perch-Source` 提交 `f14a76b` 核对。
+- 站点内容按 `Perch-Source` 提交 `fbab23e` 核对。
 - 文档站本身独立于客户端仓库，源码在 [1-20182/yuwo-docs](https://github.com/1-20182/yuwo-docs)。
 - 「未验证」标记的含义见 [功能现状表](/reference/status)。

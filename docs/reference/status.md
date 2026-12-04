@@ -53,7 +53,8 @@
 | --- | --- | --- | --- |
 | 六位配对码 | ✅ | 真机配对成功；限流 / TTL / 名额 | `_qa/mobile-sync-full/device/07-paired.png` |
 | 局域网自动查找 | ✅ | 扫 `/24` 网段读 `/health` | `features/mobile/lanRelayDiscovery.ts` |
-| 消息双向同步 | ✅ | 真机与电脑双向 | `_qa/mobile-sync-full/`、`scripts/verify-lan-relay-loop.mjs` |
+| 消息双向同步 | ✅ | 真机与电脑双向；`clientMsgId` + `seq` 定序 | `_qa/mobile-sync-full/`、`scripts/verify-lan-relay-loop.mjs` |
+| 删除同步（墓碑） | ✅ | 单条删除 / 清空会话写 `dmTombstones`，对端不再复活 | `stores/stateVault.ts`、`messagesStore.ts` |
 | 快照同步 | ✅ | 脱敏后推整个快照 | `scripts/verify-sync-payload.mjs` |
 | 重连不占名额 | ✅ | 30 天宽限 | `scripts/verify-pair-code.mjs` |
 | 手机由电脑回复 | ⚠️ | 依赖中继在线、电脑开机；异地不成立 | `data/real.ts` `decideReplyRoute` |
@@ -118,4 +119,4 @@
 - 「已验证」= 仓库内有对应脚本输出、真机截图或真库数据，且本页能指到路径。
 - 「有限制」= 主路径可用，但有明确的边界（平台、网络、端点、UI 入口）。
 - 「未做」= 没有实现，或只有权限 / 类型定义没有执行路径。
-- 本表按 `Perch-Source` 提交 `f14a76b`（2026-12-04）核对。
+- 本表按 `Perch-Source` 提交 `fbab23e`（2026-12-04）核对。

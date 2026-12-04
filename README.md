@@ -30,6 +30,13 @@ docs/
 scripts/check-links.mjs
 ```
 
+## 设计与动效
+
+- 天青色板：纸底 `#FBFCFB`、墨色 `#16232B`、主色 `#2E7C86`（白字 4.83:1）、天青装饰 `#7BC4C4`；深色单独调，不反相。
+- 动效内核拷贝自电脑端 `apps/web/src/motion/`，放在 `docs/.vitepress/theme/motion/`；只用 spring / env / ticker / feedback / flip / gooey / directives。
+- 首页：hero 逐行入场、0.12× 视差、卡片交错 + 3D 倾斜；阅读页不做视差/倾斜/粒子/遮罩。
+- `prefers-reduced-motion: reduce` 全量降级；低性能档位自动关视差。图片灯箱用 FLIP 共享元素，404 用 gooey 金鱼。
+
 ## 内容口径
 
 - 参数名、上限值、错误码以代码为准；文档不写「大概」「通常」这类无法核对的数字。
