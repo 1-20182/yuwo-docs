@@ -22,8 +22,8 @@ hero:
 下面都是真机 / 真桌面壳截图，不是效果图。桌面聊天里那条浅色横条，是 AI 刚写入一条记忆后的提示，带「撤销」。
 
 <div class="yw-shots">
-  <Shot name="desktop-chat" ratio="16 / 10" caption="桌面端聊天：AI 回复、记忆写入提示条、输入框工具栏。截自 2026-12-04 的桌面壳。" />
-  <Shot name="mobile-chat" ratio="16 / 10" position="top" caption="安卓真机：从电脑同步过来的会话，手机上直接接着聊。截自 Android 16 真机。" />
+  <Shot name="desktop-chat" ratio="16 / 10" caption="桌面端聊天：AI 回复、记忆写入提示条、输入框工具栏。截自真实桌面端。" />
+  <Shot name="mobile-chat" ratio="16 / 10" position="top" caption="安卓真机：从电脑同步过来的会话，手机上直接接着聊。截自安卓真机。" />
   <Shot name="memory-atlas" ratio="16 / 10" caption="记忆星图：8 条印象、2 段章节、5 条连线，按分类成星座分布。" />
 </div>
 
