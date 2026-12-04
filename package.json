@@ -1,0 +1,17 @@
+{
+  "name": "yuwo-docs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "鱼窝（Perch）官方文档站",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:check-links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vitepress": "^1.6.4"
+  }
+}
