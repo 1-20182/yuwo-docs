@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "id": "plg-quick-template",
+  "name": "快捷问候",
+  "version": "1.0.0",
+  "author": "文档示例",
+  "category": "tool",
+  "description": "最小可运行示例：在输入框工具栏放一个按钮，点一下把一句问候写进当前草稿。",
+  "runtime": "sandboxed-webview",
+  "entry": "panel/index.html",
+  "hostCompatibility": ">=0.3.0 <1.0.0",
+  "permissions": [
+    { "id": "ui.slots", "reason": "在输入框工具栏渲染一个按钮" },
+    { "id": "ui.setDraft", "reason": "把问候语写进当前草稿" }
+  ],
+  "slots": [
+    { "id": "tpl", "at": "chat.composer.toolbar", "kind": "icon", "icon": "text", "label": "问候" }
+  ]
+}
