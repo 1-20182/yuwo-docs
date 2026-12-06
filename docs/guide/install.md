@@ -1,10 +1,23 @@
 # 安装
 
-鱼窝现在没有公开的 Release 下载页。这一页写清楚：安装包长什么样、装在哪、需要什么环境，以及怎么从源码自己构建。
+v0.2.0 已于 2026-12-06 发布，Windows 和 Android 安装包都可以直接下载。这一页写清楚：下载什么、装在哪、需要什么环境，以及怎么从源码自己构建。
 
-::: warning 安装包获取方式
-当前仓库没有上传 exe 或 APK（体积与分发授权都还没定）。安装包请向窝主要，或按本页最后一节从源码构建。文档里不会放假的下载链接。
+::: tip 两个端要一起升级
+v0.2.0 把消息真相搬到了服务器，中继协议也变了。**手机和电脑必须都升到 0.2.0**；旧客户端发的明文帧官方中继只转发、不落库。
 :::
+
+## 直接下载 v0.2.0
+
+| 平台 | 文件 | 大小 | sha256 |
+| --- | --- | --- | --- |
+| Windows x64 | [perch-desktop-0.2.0-win-x64.exe](https://github.com/1-20182/fish-tank/releases/download/v0.2.0/perch-desktop-0.2.0-win-x64.exe) | 37,017,600 B | `f6b37aa6ad6b85a4d637f3e7e531b22d077acf49410eda6d07db78fdc7fe6277` |
+| Windows 资源包 | [perch-desktop-0.2.0-resources.zip](https://github.com/1-20182/fish-tank/releases/download/v0.2.0/perch-desktop-0.2.0-resources.zip) | 2,294,154 B | `d836ee09f9560892794aaabc4d4db12bfed7e20dcbf7ae8c529d9468bdf5f830` |
+| Android arm64 | [perch-android-0.2.0-arm64.apk](https://github.com/1-20182/fish-tank/releases/download/v0.2.0/perch-android-0.2.0-arm64.apk) | 13,941,261 B | `7909f67ae6e14b83c0f831a8e05f4aa5fcf2c15576983a9798e659e26a952db4` |
+
+- Release 页面：[1-20182/fish-tank · v0.2.0](https://github.com/1-20182/fish-tank/releases/tag/v0.2.0)
+- 源码：[1-20182/yvwo · v0.2.0](https://github.com/1-20182/yvwo/tree/v0.2.0)
+
+Windows 的 exe **不内嵌资源**：把 exe 和 `resources.zip` 解压到同一个文件夹（zip 里是 `resources/` 与 `relay/`），再双击 exe。
 
 ## Windows
 
@@ -26,7 +39,7 @@
 - 自带卸载器，只删除安装器写入的文件，**不递归删目录、不碰 `%APPDATA%` 下的用户数据**
 - 系统没有 WebView2 运行时时，安装器提示后退出（退出码 3），不会偷偷下载
 
-> Tauri 自身也能产出 NSIS 安装包（`target/release/bundle/nsis/Perch_0.1.0_x64-setup.exe`）。两条路线都能装，日常分发用鱼窝自己的安装器。
+> 从源码用 Tauri 打包时，NSIS 产物名带版本号（如 `Perch_0.2.0_x64-setup.exe`）；日常分发用上面 Release 里的安装包。
 
 <Shot name="installer" caption="鱼窝安装器的语言选择页：鲸鱼插画与「请选择安装语言」。安装界面同样由 WebView2 渲染。" />
 
@@ -52,12 +65,13 @@
 ### 要求
 
 - Android 7.0（API 24）及以上，arm64 设备
-- 与电脑在**同一个局域网**才能配对（异地需要额外方案，见 [多端配对](/guide/pairing)）
+- 手机和电脑填**同一个 serverUrl**（官方中继或你自建的服务器）；旧版「同一 WiFi 局域网直连」在 v0.2.0 已下线，见 [多端配对](/guide/pairing)
+- 弱网 / 离线也能收发：消息先落本机，联网后由服务端 `server_seq` 补齐
 - Android 13+ 首次连接会弹「附近的设备 / 本地网络」权限，必须允许
 
 ### 安装
 
-APK 为 `arm64-v8a` 单架构，体积约 36 MB。侧载安装需要在系统里允许「安装未知来源应用」。
+APK 为 `arm64-v8a` 单架构，v0.2.0 约 13.9 MB（`versionCode = 2000`）。侧载安装需要在系统里允许「安装未知来源应用」。
 
 > APK 的前端资源会**编译进 `libperch_desktop_lib.so`**。只替换 APK 里的 `assets/` 不会生效，必须整体重装。
 

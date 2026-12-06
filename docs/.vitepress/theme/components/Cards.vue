@@ -32,7 +32,7 @@ const cards = [
   },
   {
     title: '多端配对与同步',
-    desc: '六位数字配对码，同一 WiFi 自动找到电脑。消息、好友、圈子、记忆按 id 追加合并。',
+    desc: '六位数字配对码，两端一个 serverUrl。服务端消息真相、只存密文、离线补齐、断线自愈。',
     link: '/guide/pairing',
     label: '开始配对',
     icon: 'devices',

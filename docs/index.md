@@ -5,15 +5,17 @@ titleTemplate: false
 hero:
   name: 鱼窝 · PERCH
   text: 一个可以自己养的 AI 伴侣
-  tagline: 本地优先、离线可用、插件可扩展。手机和电脑用六位数字配对，消息与记忆双向同步。
+  tagline: 服务端消息真相、只存密文、离线补齐、断线自愈。官方中继 + 单一 serverUrl（官方或自建），手机与电脑跨端一致。
   actions:
     - theme: brand
-      text: 快速开始
+      text: 下载 v0.2.0
       link: /guide/install
     - theme: alt
       text: 功能总览
       link: /features/companion
 ---
+
+<div class="yw-version">当前版本：<strong>v0.2.0</strong>（2026-12-06 发布）· <a href="https://github.com/1-20182/fish-tank/releases/tag/v0.2.0">下载安装包</a></div>
 
 <Cards />
 
@@ -31,19 +33,19 @@ hero:
 
 <div class="yw-why">
   <div class="yw-why__item">
-    <h3>数据在自己手里</h3>
-    <p>聊天、记忆、插件状态都落在本机的 SQLite 与本地存储里。模型 Key 由 Rust 侧加密保存，不进 WebView、不进同步快照。断网也能打开、能翻历史、能改记忆。</p>
+    <h3>消息真相在服务端，Key 只在自己手里</h3>
+    <p>v0.2.0 起，聊天以服务端 `server_seq` 为唯一真相，中继只存密文；模型 Key 由 Rust 侧加密保存，不进 WebView、不进同步快照。离线照常收发，联网自动补齐；断线会自愈重连。</p>
   </div>
   <div class="yw-why__item">
     <h3>扩展有边界</h3>
     <p>插件只能「往挂载点放东西、在钩子上拦一下、调被授权的能力」，没有第四种方式。高危能力收在开发者模式后面，调用留痕，布局改动可一键恢复。</p>
   </div>
   <div class="yw-why__item">
-    <h3>同步不假装是云</h3>
-    <p>同一 WiFi 走本机中继，六位数字配对，不出现长串 token。中继在你自己的电脑上，异地使用需要额外方案——文档里如实写明，不把它包装成云服务。</p>
+    <h3>一个 serverUrl，官方或自建</h3>
+    <p>手机和电脑只填同一个 `serverUrl`，指向官方中继或你自己的服务器。旧版「同一 WiFi 局域网直连」已下线，v0.2.0 不再支持；配对仍只用六位数字，不出现长串 token。</p>
   </div>
 </div>
 
 <div class="yw-note">
-  这些文档跟着代码走：参数名、上限值、错误码都从仓库里的真实实现里抄，尚未验证的地方会直接标「未验证」。整体完成度见 <a href="/yuwo-docs/reference/status">功能现状表</a>。
+  这些文档对齐 v0.2.0（源码 tag v0.2.0）。参数名、上限值、错误码都从真实实现里抄，尚未验证的地方会直接标「未验证」。整体完成度见 <a href="/yuwo-docs/reference/status">功能现状表</a>。
 </div>

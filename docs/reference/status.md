@@ -52,13 +52,17 @@
 | 功能 | 状态 | 说明 | 依据 |
 | --- | --- | --- | --- |
 | 六位配对码 | ✅ | 真机配对成功；限流 / TTL / 名额 | `_qa/mobile-sync-full/device/07-paired.png` |
-| 局域网自动查找 | ✅ | 扫 `/24` 网段读 `/health` | `features/mobile/lanRelayDiscovery.ts` |
-| 消息双向同步 | ✅ | 真机与电脑双向；`clientMsgId` + `seq` 定序 | `_qa/mobile-sync-full/`、`scripts/verify-lan-relay-loop.mjs` |
+| 局域网直连配对 | ⛔ 已下线 | 0.1.x 的「同一 WiFi 扫 `/24` 找电脑」不再支持，改用单一 `serverUrl` | `guide/pairing.md` |
+| 服务端消息真相 | ✅ | 服务端 `server_seq` 定序，多端一致；旧客户端明文帧不落库 | `resources/relay/server-store.mjs`、`message_truth` 测试 7/7 |
+| 只存密文 | ✅ | 服务端 messages 表无明文列；明文 POST → 400 `ciphertext_required` | `server-store.mjs` `looksLikeSealedBox()` |
+| 消息双向同步 | ✅ | 真机双向；手机发→桌面库 1579ms，AI 回→手机 26ms | `_qa/server-handoff/` |
 | 删除同步（墓碑） | ✅ | 单条删除 / 清空会话写 `dmTombstones`，对端不再复活 | `stores/stateVault.ts`、`messagesStore.ts` |
-| 快照同步 | ✅ | 脱敏后推整个快照 | `scripts/verify-sync-payload.mjs` |
+| 离线补齐 | ✅ | 按 `since=last_pulled_seq` 拉增量；>500 条 `before_seq` 向上分页 | `perch-relay.mjs` `/api/messages`、`message_truth` 测试 |
+| 断线自愈 | ✅ | 断中继 28 秒 → 恢复后 3 秒补发；断网发送不丢 | `_qa/server-handoff/selfheal.sh` |
+| 快照同步 | ✅ | 脱敏后推整个快照（消息以外的状态） | `scripts/verify-sync-payload.mjs` |
+| 单一 serverUrl（官方 + 自建） | ✅ | 两端一个地址，默认官方、可改自建 WSS | `utils/relayStrategy.ts`、`utils/relayUrl.ts` |
 | 重连不占名额 | ✅ | 30 天宽限 | `scripts/verify-pair-code.mjs` |
-| 手机由电脑回复 | ⚠️ | 依赖中继在线、电脑开机；异地不成立 | `data/real.ts` `decideReplyRoute` |
-| 异地 / 公网中继 | ⬜ | 只有规划文档，没有实现 | `docs/sync-roadmap.md` |
+| 手机由电脑回复 | ⚠️ | 消息先落服务端，电脑在线时生成回复 | `data/real.ts` `decideReplyRoute` |
 | 实时音频（语音房 / 通话） | ⬜ | 中继转发 `webrtc-signal`，前端未接 WebRTC | `resources/relay/perch-relay.mjs` |
 
 ## 插件
@@ -112,11 +116,12 @@
 | iOS | ⬜ | **没有** | 无工程目录 |
 | macOS / Linux | ⬜ | 未打包、未验证 | 无产物 |
 | 自动更新 | ⬜ | 没有 `tauri-plugin-updater` | `src-tauri/Cargo.toml` |
-| 公开下载页 / Release | ⬜ | 仓库未上传 exe / APK | GitHub 仓库现状 |
+| 公开下载页 / Release | ✅ | v0.2.0 三件套已上传，带 sha256 | `1-20182/fish-tank` Release v0.2.0 |
 
 ## 文档口径
 
 - 「已验证」= 仓库内有对应脚本输出、真机截图或真库数据，且本页能指到路径。
 - 「有限制」= 主路径可用，但有明确的边界（平台、网络、端点、UI 入口）。
 - 「未做」= 没有实现，或只有权限 / 类型定义没有执行路径。
-- 本表按 `Perch-Source` 提交 `fbab23e`（2026-12-04）核对。
+- 本表按 v0.2.0（源码 tag `v0.2.0`，2026-12-06 发布）核对。
+- ⛔ 表示「曾经有、现在明确下线」，不是未实现。

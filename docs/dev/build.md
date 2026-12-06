@@ -36,7 +36,7 @@ pnpm build
 | 产物 | 路径 | 实测 |
 | --- | --- | --- |
 | 可执行文件 | `target/release/perch-desktop.exe` | 28,616,192 字节（2026-12-02 构建） |
-| NSIS 安装包 | `target/release/bundle/nsis/Perch_0.1.0_x64-setup.exe` | 31.48 MiB |
+| NSIS 安装包 | `target/release/bundle/nsis/Perch_<版本>_x64-setup.exe` | 版本号随构建 |
 | 前端静态文件 | `apps/web/dist/` | 用于排查白屏 |
 
 ::: danger 裸 cargo build 会白屏

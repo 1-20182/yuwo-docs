@@ -2,6 +2,17 @@
 
 按 `Perch-Source` 仓库的真实提交与验收记录整理。日期为提交日期，不是文档编写日期。
 
+## 2026-12-06 · v0.2.0 发布
+
+| 变更 | 内容 |
+| --- | --- |
+| 服务端消息真相 | 消息以服务端 `server_seq` 定序；服务端 SQLite 只存密文（`ct` / `iv`），没有明文列；明文 POST 返回 400 `ciphertext_required` |
+| 跨端同步重建 | 单一 `serverUrl`（默认官方 `wss://perch.fantasy-misskey.top`，可改自建）；局域网直连与明文 `sync-chat` 转发下线 |
+| 离线与自愈 | 离线先记本机，联网按 `since` 补齐；>500 条 `before_seq` 向上分页；断中继 28 秒 → 3 秒补发 |
+| 真机验证 | 手机发→桌面库 1579 ms；电脑 AI 回→手机 26 ms；`message_truth` 测试 7/7；138 条气泡零高归零 |
+| 版本 | 0.1.0 → 0.2.0（minor，架构级变更）；两端必须一起升级 |
+| 发布物 | 源码 `yvwo` tag v0.2.0；安装包 `fish-tank` Release v0.2.0（exe / apk / resources.zip） |
+
 ## 2026-12-04
 
 | 提交 | 内容 |
@@ -49,6 +60,6 @@
 
 ## 关于本站
 
-- 站点内容按 `Perch-Source` 提交 `fbab23e` 核对。
+- 站点内容按 v0.2.0（源码 tag `v0.2.0`，2026-12-06）核对。
 - 文档站本身独立于客户端仓库，源码在 [1-20182/yuwo-docs](https://github.com/1-20182/yuwo-docs)。
 - 「未验证」标记的含义见 [功能现状表](/reference/status)。
