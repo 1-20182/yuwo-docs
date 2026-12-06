@@ -2,6 +2,24 @@
 
 一个可加载的插件 = 一个 ZIP 包（扩展名 `.perch-plugin`）+ 根目录的 `manifest.json`。纯声明式插件只有清单；需要调能力（写草稿、读文件、调模型）时必须用沙箱代码插件。
 
+## 从零走一遍：5 分钟做出第一个插件
+
+想直接上手，按这个顺序做一遍；细节在后面各节。目标是一个「点一下把问候写进草稿」的插件。
+
+**第 1 步 · 建目录。** 新建 `quick-template/`，里面放 `manifest.json` 和 `panel/`（含 `index.html`、`main.js`）。完整可复制的示例在本站 `examples/quick-template/`：[manifest.json](/examples/quick-template/manifest.json)、[index.html](/examples/quick-template/panel/index.html)、[main.js](/examples/quick-template/panel/main.js)。
+
+**第 2 步 · 写清单。** `manifest.json` 声明 `runtime: "sandboxed-webview"`、`entry: "panel/index.html"`、`hostCompatibility: ">=0.3.0 <1.0.0"`，并为要用的能力申请权限（`ui.slots`、`ui.setDraft`），在 `slots` 里挂到 `chat.composer.toolbar`。字段规则见 [最小可加载插件](#最小可加载插件)。
+
+**第 3 步 · 写面板逻辑。** `panel/main.js` 走固定四步：收到 `perch:host:ready` → 回 `perch:plugin:ready` 握手；收到 `perch:host:slot` → 发 `perch:plugin:request`（`capability: 'ui.setDraft'`，带 `requestId`）；收到 `perch:host:action:result` → 显示结果。示例文件里的 `main.js` 可直接复制改。信封字段不能少 `channel`/`version`/`type`。
+
+**第 4 步 · 打包。** 在目录里执行 `zip -r ../quick-template.perch-plugin .`，得到 `.perch-plugin`（本质是 ZIP，根目录必须有 `manifest.json`）。约束见 [打包](#打包)。
+
+**第 5 步 · 安装。** 设置 → 插件市场 →「安装包 (.perch-plugin)」，选中刚才的包；安装时会弹权限卡，逐条勾选 `ui.slots` 与 `ui.setDraft` 后确认。进任意聊天，输入框工具栏出现「问候」按钮，点一下草稿末尾追加「你好，鱼窝 👋」。想边改边试，用插件市场的「开发调试」页签直接加载未打包目录。
+
+**第 6 步 · 排错。** 没出现按钮 → 检查挂载点与 `ui.slots` 权限；点了没反应 → 看 `action:result` 的 `error`（对照 [错误码](#常见错误)）；5 秒超时 → 确认 `requestId` 在 `perch:host:action:result` 里原样回传。
+
+> 声明式插件（`runtime: "declarative"`）更简单——不用写代码，只用 `slots` + 宿主内置动作，但**不能调 `ui.setDraft` 这类需要代码的 capability**。要写草稿、读文件、调模型，就必须走沙箱代码插件。
+
 ## 最小可加载插件
 
 目录结构：

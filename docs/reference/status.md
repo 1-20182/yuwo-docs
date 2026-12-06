@@ -62,7 +62,12 @@
 | 快照同步 | ✅ | 脱敏后推整个快照（消息以外的状态） | `scripts/verify-sync-payload.mjs` |
 | 单一 serverUrl（官方 + 自建） | ✅ | 两端一个地址，默认官方、可改自建 WSS | `utils/relayStrategy.ts`、`utils/relayUrl.ts` |
 | 重连不占名额 | ✅ | 30 天宽限 | `scripts/verify-pair-code.mjs` |
-| 手机由电脑回复 | ⚠️ | 消息先落服务端，电脑在线时生成回复 | `data/real.ts` `decideReplyRoute` |
+| 手机由电脑回复 | ⚠️ | 消息先落服务端，电脑在线时生成回复；手机断网能存不能答（AI 在电脑上） | `data/real.ts` `decideReplyRoute`；`_qa/SOLO-MODE-VERDICT.md` |
+| QQ 式群聊 | ✅ | 建群 / 邀请 / 退群 / 踢人换钥 / 成员管理 / 群消息落服务端；手机消息页混排群条目、左右气泡；真机 1–6 条验收通过 | `a9b7f1a`/`881ce02`/`ec762ba`；`features/groups.md` |
+| 群聊机器人三档配置 | ✅ | 只 @ 才回 / 偶尔插话 / 始终回，群主可改；isBot 进群后仍正确判身份，真机 6/6 绿 | `89c2ae6`/`881ce02`；`group-bot-in-group.test.mjs` |
+| 唯一身份打通多端 | ✅ | 鱼窝号全服唯一，换设备用恢复码恢复同一身份，好友 / 群关系跟随人而非设备 | `266ddda`；`features/circles.md` |
+| 茶座 / 语音房 / 6 位房间码 | ⛔ 已下线 | 入口已移除，老 `room.chat` 历史保留；设备配对码 / 同步码保留 | `a9b7f1a`；`features/circles.md` |
+| 官方服务器健康页 | ✅ | `https://perch.fantasy-misskey.top/status`，人能看懂的中文健康页，10 秒自动刷新 | `resources/relay/status-page.html`、`perch-relay.mjs` `/status` |
 | 实时音频（语音房 / 通话） | ⬜ | 中继转发 `webrtc-signal`，前端未接 WebRTC | `resources/relay/perch-relay.mjs` |
 
 ## 插件
@@ -100,11 +105,13 @@
 
 | 功能 | 状态 | 说明 | 依据 |
 | --- | --- | --- | --- |
-| 好友 / 分组 / 申请 | ✅ | 本地数据 + 同步合并 | `stores/stateVault.ts` |
+| 鱼窝号（QQ 式数字账号） | ✅ | 全服唯一数字号；按号找人，昵称只用于展示 | `bf0db2d`/`266ddda`；`/api/users/lookup` |
+| 真人好友申请 | ✅ | 走服务端申请链路，Ed25519 签名鉴权；接受才成好友，服务端 schema 4→5 | `bf0db2d`/`2ec1b08`；`/api/friends/request|list|respond` |
+| 好友 / 分组 | ✅ | 本地数据 + 同步合并 | `stores/stateVault.ts` |
 | 动态 / 手记 / 相册 / 留言 | ✅ | 本地可用，随快照同步 | `buildFullBackupObject()` |
 | 圈子 / 频道 / 公告 | ✅ | 本地增删改 | `stores/spacesStore.ts` |
-| 圈子联邦 / 服务端 | ⬜ | **没有接真实联邦数据，现在是本地状态** | 无相关字段与接口 |
-| 口令加入圈子 | ⚠️ | 只校验本机已有房间 code | `enterRoomByCode()` |
+| 圈子联邦 / 服务端 | ⬜ | **没有接真实联邦数据，现在是本地状态**（联邦仍在设计与 F0 地基阶段） | 无相关字段与接口；`docs/federation-design.md` |
+| 口令加入圈子 | ⚠️ | 只校验本机已有房间 code（茶座入口已下线） | `enterRoomByCode()` |
 | 真人语音房 | ⬜ | 界面在，音频通道未接 | 无 `RTCPeerConnection` |
 
 ## 平台与分发
@@ -117,11 +124,12 @@
 | macOS / Linux | ⬜ | 未打包、未验证 | 无产物 |
 | 自动更新 | ⬜ | 没有 `tauri-plugin-updater` | `src-tauri/Cargo.toml` |
 | 公开下载页 / Release | ✅ | v0.2.0 三件套已上传，带 sha256 | `1-20182/fish-tank` Release v0.2.0 |
+| 服务端 schema | ✅ | v0.3.0 升到 5（鱼窝号字段 / 好友申请表），启动自动迁移、数据零丢 | `server-store.mjs` `STORE_SCHEMA_VERSION=5` |
 
 ## 文档口径
 
 - 「已验证」= 仓库内有对应脚本输出、真机截图或真库数据，且本页能指到路径。
 - 「有限制」= 主路径可用，但有明确的边界（平台、网络、端点、UI 入口）。
 - 「未做」= 没有实现，或只有权限 / 类型定义没有执行路径。
-- 本表按 v0.2.0（源码 tag `v0.2.0`，2026-12-06 发布）核对。
+- 本表按主干最新代码核对：v0.2.0 为已发布 tag；v0.3.0 的群聊 / 鱼窝号 / 好友申请 / 唯一身份等功能已合入 `master`，**正式安装包与 Release 待发布**。
 - ⛔ 表示「曾经有、现在明确下线」，不是未实现。
