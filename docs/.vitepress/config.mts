@@ -6,7 +6,7 @@ export default defineConfig({
   base: '/yuwo-docs/',
   lang: 'zh-CN',
   title: '鱼窝文档',
-  description: '鱼窝（Perch）官方文档：安装、多端配对、记忆与插件开发。',
+  description: '鱼窝官方文档：安装、多端配对、记忆与插件开发。',
   cleanUrls: true,
   lastUpdated: true,
   head: [

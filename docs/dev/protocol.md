@@ -82,8 +82,8 @@ curl https://perch.fantasy-misskey.top/health
 }
 ```
 
-::: tip Windows 侧看门狗
-官方中继跑在一台平板上。Windows 有 `PerchRelayWatchdog` 每 2 分钟检查 WiFi，掉了自动切，保证 `/health` 持续 200。
+::: tip 自建中继的存活监控
+自建可以把 `/health` 接进你自己的监控：返回 200 且 `schema` 版本匹配就说明中继在正常工作。
 :::
 
 ## 邀请与配对码
