@@ -10,11 +10,12 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/yuwo-docs/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/yuwo-docs/favicon-32.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '64x64', href: '/yuwo-docs/favicon.png' }],
     ['meta', { name: 'theme-color', content: '#0E6E63' }],
   ],
   themeConfig: {
-    logo: '/logo.svg',
+    logo: '/logo.png',
     siteTitle: '鱼窝文档',
     nav: [
       { text: '指南', link: '/guide/install', activeMatch: '^/guide/' },
