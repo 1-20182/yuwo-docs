@@ -101,7 +101,7 @@
 | 插件市场 `/plugins` | ✅ | 分类 / 搜索 / 权限 / 体积；三条下载线路可切；上传走 GitHub PR 或 Issue | `plugins-page.html`、`/api/portal/plugins` |
 | 人格卡市场 `/personas` | ✅ | 标签筛选 / 看人设 / 下载 `.json` / 表单或导入上传；已有一张真实卡片 | `personas-page.html`、`personas-store.mjs` |
 | 人格卡限流与字段硬限 | ✅ | 单卡 ≤64KB；同 IP 1 分钟 3 次、每日 50 次；IP 只存 sha256 前 32 位；字段逐个硬限 | `PERSONA_LIMITS` / `PERSONA_RATE` |
-| 门户三页进主干 | ⬜ | 门户代码在分支 `cindy/bold-babbage`（commit `5e6697e`），**尚未合入 master**；主干只有 `/status` 与 `/warning` | `git log cindy/bold-babbage` |
+| 门户三页已合主干 | ✅ | commit `9408ce0`（relay 测试 68/68 绿）；主干现在有 `/`、`/status`、`/plugins`、`/personas`、`/warning` | `git log master`、`resources/relay/portal-page.html` |
 | 桌面端内嵌门户入口 | ⬜ | 应用内没有门户链接，插件与人格卡要在浏览器里逛 | 前端无该 URL |
 | 角色卡一键导入 | ⬜ | 下载的 `.json` 字段与人设工作室同名，但没做导入按钮 | `Companion` 字段 vs 卡面字段 |
 
@@ -141,7 +141,7 @@
 | macOS / Linux | ⬜ | 未打包、未验证 | 无产物 |
 | 自动更新 | ⬜ | 没有 `tauri-plugin-updater` | `src-tauri/Cargo.toml` |
 | 公开下载页 / Release | ✅ | v0.2.0 三件套已上传，带 sha256 | `1-20182/fish-tank` Release v0.2.0 |
-| 服务端 schema | ✅ | v0.3.0 升到 5（鱼窝号字段 / 好友申请表），启动自动迁移、数据零丢 | `server-store.mjs` `STORE_SCHEMA_VERSION=5` |
+| 服务端 schema | ✅ | 当前 **v11**（v5 鱼窝号/好友申请 → v10 人-人 `to_user_id` → v11 `user_inbox` 收件箱），启动自动迁移、数据零丢 | `server-store.mjs` `STORE_SCHEMA_VERSION=11` |
 
 ## 文档口径
 
@@ -149,5 +149,5 @@
 - 「有限制」= 主路径可用，但有明确的边界（平台、网络、端点、UI 入口）。
 - 「未做」= 没有实现，或只有权限 / 类型定义没有执行路径。
 - 本表按主干最新代码核对：v0.2.0 为已发布 tag；v0.3.0 的群聊 / 鱼窝号 / 好友申请 / 唯一身份等功能已合入 `master`，**正式安装包与 Release 待发布**。
-- 门户（`/`、`/plugins`、`/personas`）**已部署到线上并核对过访问**，但代码还在分支 `cindy/bold-babbage`，未合 `master`；所以标「✅」指的是「线上真能用」，不是「主干已有」。
+- 门户（`/`、`/plugins`、`/personas`）**已部署到线上并核对过访问**，代码也已合入 `master`（`9408ce0`）。
 - ⛔ 表示「曾经有、现在明确下线」，不是未实现。

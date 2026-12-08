@@ -113,6 +113,6 @@
 
 门户页是「静态页 + 一个本地表」，跟中继脚本一起部署：`resources/relay/` 下有 `portal-page.html`、`plugins-page.html`、`personas-page.html`、`personas-store.mjs`、`status-page.html`。
 
-- 主干目前只有 `/status` 与 `/warning`；门户三页（`/`、`/plugins`、`/personas`）随下一次合入一起进主干。
+- 门户三页（`/`、`/plugins`、`/personas`）已合入主干（`9408ce0`），自建中继拉到最新代码就有。
 - 插件市场是**代理拉 GitHub**，自建时要能出网；拉不到不影响其他功能，页面会如实报错。
 - 人格卡市场用中继自己的 SQLite 表，不需要额外服务。

@@ -6,7 +6,9 @@
 旧版「同一 WiFi 扫局域网 / 明文 `sync-chat` 转发」已经下线。现在消息先加密、POST 到服务端落库（`server_seq` 定序），WS 只做在线加速。明文 POST 会被拒绝。
 :::
 
-## 消息真相的三条 HTTP 接口
+## 消息真相的 HTTP 接口
+
+**先说范围**：`/api/messages` 只服务群聊与同一个同步组里的设备；**人-人私聊不走这条**，它只走 `/api/inbox/*`（下一节）。
 
 | 方法 | 路径 | 用途 |
 | --- | --- | --- |
@@ -23,11 +25,34 @@
 | `iv_too_large` | `iv` 超过 128 字节 |
 | `ciphertext_malformed` | `ct` 不是 sealed box 形态（不是合法 base64 / 太短 / iv 长度不对） |
 
+## 人-人私聊：收件箱（schema 11）
+
+好友之间发消息走的是一个**没有会话概念**的收件箱。服务端只做两件事：确认两人是好友、把密文存下来并给一个单调序号。
+
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| `POST` | `/api/inbox/send` | 发一条人-人密文信；**只校验好友关系**，不做会话/路由判断 |
+| `GET` | `/api/inbox?userId=<鱼窝号>&since=<seq>&limit=200` | 拉「与我有关」的信：我收到的 + 我发出的，按 `serverSeq` 升序 |
+
+请求字段：`fromUserId`、`toUserId`、`clientMsgId`、`ct`、`iv`、`alg`、`kdf`、`ts`。响应里 `id` 就是 `serverSeq`（`user_inbox.id` 自增，全局单调）。
+
+| 行为 | 真相 |
+| --- | --- |
+| 幂等 | 唯一键 `(from_user, to_user, client_msg_id)`；同一 `clientMsgId` 重试返回 `deduped: true` 和**原来那一行**，不产生第二条 |
+| `clientMsgId` | 最多 128 字符；不传由服务端生成 `srv-xxxx` |
+| 只收密文 | `ct` / `iv` 缺一不可，否则 `ciphertext_required`；`ct` 超过 2 MiB 是 `ciphertext_too_large`；请求体上限 2 MiB |
+| 好友校验 | 非好友或自己发自己：`not_friend`（HTTP 403）；鱼窝号不存在：`user_unknown` |
+| 在线加速 | WS 推 `inbox-item`，只给「与我有关」的在线身份：收件人 + 发送者的其它设备 |
+| 会话 | 服务端**没有**会话表、没有会话游标；会话视图由客户端按 `from`/`to` 分组自己派生 |
+
+落库表 `user_inbox`：`from_user`、`to_user`、`client_msg_id`、`ct`、`iv`、`alg`、`kdf`、`t_client`、`created_at`。没有正文字段，没有会话外键。
+
 ## 落库结构
 
 SQLite 文件默认 `~/.perch/relay-messages-<port>.sqlite`（`relay-messages-17888.sqlite` 是默认端口的库）。
 
 - `messages` 表只有 `ct` / `iv` / `alg` / `kdf`，**没有明文 body 列**。
+- `user_inbox` 表（schema 11）存人-人密文信，同样只有 `ct` / `iv` / `alg` / `kdf` 与双方鱼窝号。
 - `server_seq` 全局单调递增；`(conversation_id, server_seq)` 有唯一约束。
 - `delivery` 表记每个账号的 `last_pulled_seq` / `last_read_seq`，作为补齐水位。
 - 服务端不保存 Key，不解密；密钥只在客户端手里。
@@ -118,6 +143,8 @@ WS 在消息已落库的前提下做在线推送；**不在在线时也能收发
 | `sync-peer-count` / `sync-peer-presence` | 中继 → 其他设备 | 在线数变化 |
 | `sync-push` / `sync-incoming` | 客户端 → 中继 / 中继 → 客户端 | 快照推送与接收 |
 | `sync-pull` / `sync-pull-request` | 双向 | 请求快照 |
+| `sync-chat` / `sync-chat-ack` / `sync-chat-incoming` | 客户端 ↔ 中继 | 同一个同步组内的设备转发（带 `chatSegment` 校验）；**人-人私聊不走这里** |
+| `inbox-item` | 中继 → 客户端 | 人-人收件箱的在线加速包，内容与 `GET /api/inbox` 拉到的一致 |
 | `room-join` / `room-joined` | 双向 | 进房间 |
 | `room-chat` / `room-friend-card` / `webrtc-signal` | 房间广播 | 原样转发给同房间其他成员 |
 
@@ -155,6 +182,6 @@ node scripts/verify-sync-payload.mjs                # 快照脱敏与载荷
 ## 未实现 / 已下线
 
 - **局域网直连（已下线）**：0.1.x 的「同一 WiFi 扫 `/24` 找电脑」不再支持；不要再按旧教程配 `ws://192.168.x.x:17888`。
-- **明文 `sync-chat` 转发（已下线）**：官方中继只认密文落库；旧客户端的明文帧只转发不落库，会出现「发了但对面看不到」。
+- **明文 `sync-chat` 转发（已下线）**：官方中继只认密文落库；旧客户端的明文帧只转发不落库，会出现「发了但对面看不到」。现在的 `sync-chat` 只负责**同一个同步组内**的设备转发（仍要 `chatSegment` 校验），人-人消息改走 `/api/inbox/*`。
 - 没有分片传输：大快照一次性帧，超限就失败。
 - 服务端不解密，因此不做正文检索；搜索在本机解密后做。
