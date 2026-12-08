@@ -55,6 +55,7 @@ export default defineConfig({
             { text: '记忆与记忆星图', link: '/features/memory' },
             { text: 'QQ 式群聊', link: '/features/groups' },
             { text: '插件系统', link: '/features/plugins' },
+            { text: '服务器门户与市场', link: '/features/portal' },
             { text: '模型接入', link: '/features/models' },
             { text: '好友与圈子', link: '/features/circles' },
           ],

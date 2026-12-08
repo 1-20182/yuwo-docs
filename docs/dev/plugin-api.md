@@ -150,6 +150,7 @@ Key 永远不进插件：宿主用 Rust `generate_companion_text` 代发，插�
 | capability | 现状 |
 | --- | --- |
 | `network.localRequest` | **会直接抛错**：`network.localRequest 需独立网络白名单实现，当前未开放` |
+| `network.fetch` | **未实现**（开发中）：manifest `hosts` 声明、安装时列出域名、防 SSRF、限流 60/分与 500/天、响应 2 MiB 上限都还没做；插件现在拿不到任何出网能力 |
 | `network.outbound` | 只有权限定义，没有对应 capability |
 | `notes.read` | 只有权限定义，没有对应 capability |
 | `media.screen.read` | 只有权限定义，没有对应 capability |

@@ -84,9 +84,26 @@
 | `layout.patch` | ✅ | 5 锚点、一键恢复、安全模式 | `_qa/plugin-v2-t5/22-workspace-sidebar-hidden.png` |
 | `llm.call` | ✅ | 三道额度阀 + 二次确认 + 留痕 | `_qa/plugin-v2-t4/` |
 | 内置 8 个官方插件 | ✅ | 与手动导入同链路 | `apps/web/public/plugins/catalog.json` |
-| 在线市场 / GitHub 直装 | ⬜ | 只有本地导入 | `docs/插件制作规范.md` §8 |
+| 门户插件市场 | ✅ | <https://perch.fantasy-misskey.top/plugins>；服务端代拉 GitHub 清单，10 分钟缓存 + 单飞，raw → jsd 镜像 → gh 代理依次重试 | `/api/portal/plugins`、`resources/relay/plugins-page.html` |
+| 宿主内一键安装（市场直装） | ⬜ | 桌面端还没有市场入口，下载 `.perch-plugin` 后手动导入 | `apps/web/src/features/plugins/` |
+| 插件出网 `network.fetch` | ⬜ | **未交付**：manifest `hosts`、安装时列域名、防 SSRF、限流 60/分与 500/天、2 MiB 上限都还没有 | `pluginManifest.ts` 无对应 capability；`plugin-api.md` §未开放 |
 | 插件签名 | ⬜ | 字段保留，未实现 | 同上 |
 | 自定义消息渲染 | ✅ | 只能 append，硬红线 | `validateMessageRenderResult()` |
+
+## 门户与市场
+
+官方中继自带网页门户 <https://perch.fantasy-misskey.top/>。三个页面都已上线（2026-12-08 真访问核对），页面自包含、不依赖 CDN。
+
+| 功能 | 状态 | 说明 | 依据 |
+| --- | --- | --- | --- |
+| 门户首页 `/` | ✅ | 五个健康数字 + 三个入口卡，10 秒刷新；明文警告收进底部折叠区 | 线上访问 + `/health` |
+| 健康度页 `/status` | ✅ | 运行时长 / 内存 / 磁盘 / 进程时间 / 设备电量 / 节点详情；读不到的指标显示「不可读」+ 原因 | `resources/relay/status-page.html` |
+| 插件市场 `/plugins` | ✅ | 分类 / 搜索 / 权限 / 体积；三条下载线路可切；上传走 GitHub PR 或 Issue | `plugins-page.html`、`/api/portal/plugins` |
+| 人格卡市场 `/personas` | ✅ | 标签筛选 / 看人设 / 下载 `.json` / 表单或导入上传；已有一张真实卡片 | `personas-page.html`、`personas-store.mjs` |
+| 人格卡限流与字段硬限 | ✅ | 单卡 ≤64KB；同 IP 1 分钟 3 次、每日 50 次；IP 只存 sha256 前 32 位；字段逐个硬限 | `PERSONA_LIMITS` / `PERSONA_RATE` |
+| 门户三页进主干 | ⬜ | 门户代码在分支 `cindy/bold-babbage`（commit `5e6697e`），**尚未合入 master**；主干只有 `/status` 与 `/warning` | `git log cindy/bold-babbage` |
+| 桌面端内嵌门户入口 | ⬜ | 应用内没有门户链接，插件与人格卡要在浏览器里逛 | 前端无该 URL |
+| 角色卡一键导入 | ⬜ | 下载的 `.json` 字段与人设工作室同名，但没做导入按钮 | `Companion` 字段 vs 卡面字段 |
 
 ## 语音与媒体
 
@@ -132,4 +149,5 @@
 - 「有限制」= 主路径可用，但有明确的边界（平台、网络、端点、UI 入口）。
 - 「未做」= 没有实现，或只有权限 / 类型定义没有执行路径。
 - 本表按主干最新代码核对：v0.2.0 为已发布 tag；v0.3.0 的群聊 / 鱼窝号 / 好友申请 / 唯一身份等功能已合入 `master`，**正式安装包与 Release 待发布**。
+- 门户（`/`、`/plugins`、`/personas`）**已部署到线上并核对过访问**，但代码还在分支 `cindy/bold-babbage`，未合 `master`；所以标「✅」指的是「线上真能用」，不是「主干已有」。
 - ⛔ 表示「曾经有、现在明确下线」，不是未实现。
