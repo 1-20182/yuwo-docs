@@ -63,7 +63,10 @@
 | 单一 serverUrl（官方 + 自建） | ✅ | 两端一个地址，默认官方、可改自建 WSS | `utils/relayStrategy.ts`、`utils/relayUrl.ts` |
 | 重连不占名额 | ✅ | 30 天宽限 | `scripts/verify-pair-code.mjs` |
 | 手机由电脑回复 | ⚠️ | 消息先落服务端，电脑在线时生成回复；手机断网能存不能答（AI 在电脑上） | `data/real.ts` `decideReplyRoute`；`_qa/SOLO-MODE-VERDICT.md` |
-| QQ 式群聊 | ✅ | 建群 / 邀请 / 退群 / 踢人换钥 / 成员管理 / 群消息落服务端；手机消息页混排群条目、左右气泡；真机 1–6 条验收通过 | `a9b7f1a`/`881ce02`/`ec762ba`；`features/groups.md` |
+| QQ 式群聊 | ✅ | 建群 / 邀请 / 退群 / 踢人换钥 / 成员管理 / 群消息落服务端；手机与电脑都有群聊页，两端同一段历史；真机 1–6 条验收通过 | `a9b7f1a`/`881ce02`/`ec762ba`；`features/groups.md` |
+| 电脑端群聊 | ✅ | 侧栏「群聊」分组 + 三段式群聊页；数据层与手机共用；真机电脑发消息 → 手机收到 → 机器人回复 | `9621ace`；`features/groups.md` |
+| 畅聊火花 | ✅ | 按自然日真实推进（双方都发过 +1 / 单方快断 / 过期归零）；服务端校时两端同数；只算私聊 | `77a287f`；`features/spark.md` |
+| 自建模型放行 | ✅ | 原生通道发模型请求，不被 CORS 拦；私网段免密；流式无帧回退非流式 | `951e008`；`features/models.md` |
 | 群聊机器人三档配置 | ✅ | 只 @ 才回 / 偶尔插话 / 始终回，群主可改；isBot 进群后仍正确判身份，真机 6/6 绿 | `89c2ae6`/`881ce02`；`group-bot-in-group.test.mjs` |
 | 唯一身份打通多端 | ✅ | 鱼窝号全服唯一，换设备用恢复码恢复同一身份，好友 / 群关系跟随人而非设备 | `266ddda`；`features/circles.md` |
 | 茶座 / 语音房 / 6 位房间码 | ⛔ 已下线 | 入口已移除，老 `room.chat` 历史保留；设备配对码 / 同步码保留 | `a9b7f1a`；`features/circles.md` |

@@ -53,6 +53,7 @@ export default defineConfig({
           items: [
             { text: 'AI 伙伴与人设', link: '/features/companion' },
             { text: '记忆与记忆星图', link: '/features/memory' },
+            { text: '畅聊火花', link: '/features/spark' },
             { text: 'QQ 式群聊', link: '/features/groups' },
             { text: '插件系统', link: '/features/plugins' },
             { text: '服务器门户与市场', link: '/features/portal' },
